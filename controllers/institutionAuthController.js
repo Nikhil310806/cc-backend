@@ -28,6 +28,7 @@ exports.loginInstitution = async (req, res) => {
 };
 exports.registerInstitution = async (req, res) => {
     try {
+        console.log("REGISTERING INSTITUTION");
         const { name, email, password, institutionId } = req.body;
 
         if (!name || !email || !password || !institutionId) {
@@ -53,7 +54,7 @@ exports.registerInstitution = async (req, res) => {
             password: hashedPassword,
             institutionId
         });
-
+        console.log("USER REGISTERED");
         res.status(201).json({ 
             message: "Institution registered successfully !!",
             institution: {
